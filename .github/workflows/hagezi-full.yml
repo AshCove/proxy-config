@@ -1,0 +1,48 @@
+name: Sync HaGeZi Full
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/hagezi-full.yml'
+  schedule:
+    - cron: '37 4 * * *'
+
+permissions:
+  contents: write
+
+concurrency: hagezi-full
+
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Download and validate domain MRS
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=geosite/HageziTIF.mrs
+          tmp="$RUNNER_TEMP/HageziTIF.mrs"
+          curl -fsS --retry 2 --max-time 60 --max-filesize 9999999 -o "$tmp" \
+            https://raw.githubusercontent.com/Erfan4700/HaGeZi_BlockLists_Compiled_format/release/HageziTIF.mrs
+          test "$(stat -c %s "$tmp")" -lt 10000000
+          zstd -tq "$tmp"
+          zstd -dq -c "$tmp" | python3 -c '
+          import sys
+          header = sys.stdin.buffer.read(13)
+          count = int.from_bytes(header[5:13], "big")
+          if len(header) != 13 or header[:5] != b"MRS\x01\x00" or not 500000 <= count <= 1800000:
+              sys.exit("Invalid MRS domain feed")
+          while sys.stdin.buffer.read(65536):
+              pass
+          print("Domain count:", count)'
+          mkdir -p geosite
+          cp "$tmp" "$file"
+          git add -- "$file"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync HaGeZi TIF Full domain rules'
+          git push
