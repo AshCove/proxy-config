@@ -319,8 +319,9 @@ rules:
   # ========================
   # 3. 金融 / 银行 / 券商
   # ========================
-  - RULE-SET,direct-finance,💰金融直连
+  # 先匹配富途的 AppsFlyer 子域名，再匹配金融直连的父域名
   - RULE-SET,proxy-hk-finace,📈🇭🇰券商
+  - RULE-SET,direct-finance,💰金融直连
 
   # ========================
   # 4. 屏蔽规则 / STUN / 广告

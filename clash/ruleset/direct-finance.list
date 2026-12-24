@@ -1,27 +1,144 @@
 # 规则名称:DirectFinance
-# 规则统计:23
+# 规则统计:118
 
 # ========================
 # 🏦 银行 / 传统金融（主站 + 登录）
 # ========================
-# HSBC（汇丰）
+# 汇丰银行（HSBC）
 DOMAIN-SUFFIX,hsbc.com
 DOMAIN-SUFFIX,hsbc.com.hk
 DOMAIN-SUFFIX,hsbc.co.uk
 DOMAIN-SUFFIX,hsbcprivatebank.com
 DOMAIN-SUFFIX,hsbcnet.com
 
-# BOC（中银）
+# 中国银行（BOC）
 DOMAIN-SUFFIX,boc.cn
-DOMAIN-SUFFIX,boc.com
-DOMAIN-SUFFIX,boc.hk
+DOMAIN-SUFFIX,bankofchina.com
+# 归属待确认
+# DOMAIN-SUFFIX,boc.hk
 
-# ZA Bank（众安）
-DOMAIN-SUFFIX,za.bank
+# 中银香港（BOCHK）
+DOMAIN-SUFFIX,bochk.com
+DOMAIN-SUFFIX,bankofchina.com.hk
+
+# BoC Pay（含子域名，保持直连）
+DOMAIN-SUFFIX,bocpay.com.hk
+
+# 渣打银行
+DOMAIN,www.sc.com
+DOMAIN,api.sc.com
+DOMAIN-SUFFIX,standardchartered.com.hk
+
+# 中国建设银行（亚洲）
+DOMAIN-SUFFIX,asia.ccb.com
+# 待确认的备用域名
+# DOMAIN-SUFFIX,ccb.com.hk
+
+# 东亚银行（BEA）
+DOMAIN-SUFFIX,hkbea.com
+
+# 星展银行（香港）
+DOMAIN-SUFFIX,dbs.com.hk
+
+# 中信银行（国际）
+DOMAIN-SUFFIX,cncbinternational.com
+
+# 招商永隆银行（原永隆银行）
+DOMAIN-SUFFIX,cmbwinglungbank.com
+DOMAIN-SUFFIX,winglungbank.com
+
+# 恒生银行
+DOMAIN-SUFFIX,hangseng.com
+
+# 上海商业银行
+DOMAIN-SUFFIX,shacombank.com.hk
+
+# 大众银行（香港）
+DOMAIN-SUFFIX,publicbank.com.hk
+
+# 华侨银行（香港，原华侨永亨银行）
+DOMAIN-SUFFIX,ocbc.com.hk
+DOMAIN-SUFFIX,ocbcwhhk.com
+
+# 大有银行（Tai Yau Bank）
+DOMAIN-SUFFIX,tybhk.com.hk
+
+# 集友银行
+DOMAIN-SUFFIX,chiyubank.com
+
+# 大新银行
+DOMAIN-SUFFIX,dahsing.com
+DOMAIN-SUFFIX,dahsing.com.hk
+
+# 创兴银行
+DOMAIN-SUFFIX,chbank.com
+
+# 南洋商业银行
+DOMAIN-SUFFIX,ncb.com.hk
+
+# 中国工商银行（亚洲）
+DOMAIN-SUFFIX,icbcasia.com
+
+# 富邦银行（香港）及富邦金控
+DOMAIN-SUFFIX,fubonbank.com.hk
+DOMAIN-SUFFIX,fubon.com
+
+# 花旗银行（香港）
+DOMAIN-SUFFIX,citi.com.hk
+DOMAIN-SUFFIX,citibank.com.hk
+
+# 交通银行（香港）
+DOMAIN-SUFFIX,bankcomm.com.hk
+DOMAIN-SUFFIX,hk.bankcomm.com
+
+# 东莞银行（国际）
+DOMAIN-SUFFIX,bodintl.com
+
+# 众安银行（ZA Bank）
+# DOMAIN-SUFFIX,za.bank
 DOMAIN-SUFFIX,za.group
+DOMAIN-SUFFIX,zainvest.group
+DOMAIN-SUFFIX,zajourney.com
 
-# Airstar Bank（天星）
+# 大象银行（EleBank，原天星银行）
+DOMAIN-SUFFIX,elebank.com
 DOMAIN-SUFFIX,airstarbank.com
+
+# 理慧银行（livi bank）
+DOMAIN-SUFFIX,livibank.com
+
+# Mox Bank（香港数字银行）
+DOMAIN-SUFFIX,mox.com
+
+# 汇立银行（WeLab Bank）
+DOMAIN-SUFFIX,welab.bank
+
+# 富融银行（Fusion Bank）
+DOMAIN-SUFFIX,fusionbank.com
+
+# PAO Bank（原平安壹账通银行）
+DOMAIN-SUFFIX,paob.com.hk
+
+# 蚂蚁银行（香港）
+DOMAIN-SUFFIX,antbank.hk
+
+# forecho/broker-rules Bank.yaml（2026-12-14）
+# 券商专用子域名优先走代理，其余共享服务直连
+DOMAIN-SUFFIX,appsflyersdk.com
+DOMAIN-SUFFIX,tealiumiq.com
+DOMAIN-SUFFIX,online-metrix.net
+DOMAIN-SUFFIX,cloud1.vv1865.com
+DOMAIN-SUFFIX,liveperson.net
+DOMAIN-SUFFIX,lpsnmedia.net
+DOMAIN-SUFFIX,crashlytics.com
+DOMAIN,hsbc.edge.sdk.awswaf.com
+DOMAIN,c-hsbc.lytics.io
+DOMAIN,mobile.eum-appdynamics.com
+DOMAIN,tags.tiqcdn.com
+DOMAIN,cdn.optimizely.com
+DOMAIN,log-58144bf0.we-stats.com
+DOMAIN,api.mixpanel.com
+DOMAIN,app-measurement.com
 
 # ========================
 # 💰 金融科技 / 支付
@@ -38,17 +155,32 @@ DOMAIN-SUFFIX,wise.tech
 
 # iFAST
 DOMAIN-SUFFIX,ifastcorp.com
+
+# iFAST Global Bank（英国）
 DOMAIN-SUFFIX,ifastgb.com
 
 # Panda Remit
 DOMAIN-SUFFIX,pandaremit.com
 
-# 规则名称:ibkr
-# ===== IBKR DIRECT =====
+# ========================
+# 🔐 金融认证 / 登录（谨慎直连）
+# ========================
+# ⚠️ 只保留关键登录系统（避免 CDN）
+DOMAIN-SUFFIX,okta.com
+
+# ========================
+# 💳 支付网络（仅必要域）
+# ========================
+DOMAIN-SUFFIX,visa.com
+DOMAIN-SUFFIX,mastercard.com
+
+# ========================
+# 📈 直连券商
+# ========================
+# 盈透证券（IBKR）
 DOMAIN-SUFFIX,ibkr.com.cn
 DOMAIN-SUFFIX,ibllc.com.cn
 
-# ===== IBKR =====
 DOMAIN-SUFFIX,ibkr.com
 DOMAIN-SUFFIX,ibllc.com
 DOMAIN-SUFFIX,ibkr.com.hk
@@ -67,19 +199,42 @@ DOMAIN-SUFFIX,interactivebrokers.com.au
 DOMAIN-SUFFIX,ndcdyn.interactivebrokers.com
 DOMAIN-SUFFIX,cdcdyn.interactivebrokers.com
 
-# 规则名称:schwab
+# 复星财富
+DOMAIN-SUFFIX,fotechwealth.com
+DOMAIN-SUFFIX,mfosunhani.com
+DOMAIN-SUFFIX,fosunwealth.com
 
-DOMAIN-SUFFIX,schwab.com
-DOMAIN-SUFFIX,schwabcdn.com
-DOMAIN-SUFFIX,schwabapi.com
-DOMAIN-SUFFIX,schwabassetmanagement.com
-DOMAIN-SUFFIX,schwabinternational.com
+# 华盛证券
+DOMAIN-SUFFIX,hstong.com
+DOMAIN-SUFFIX,vbkr.com
 
-# ===== TOS =====
-DOMAIN-SUFFIX,thinkorswim.com
-DOMAIN-SUFFIX,tdameritrade.com
-DOMAIN-SUFFIX,schwab.com
-HOST,tosmediaserver.schwab.com
+# 雪球证券
+DOMAIN-SUFFIX,snowball-x.com
+DOMAIN-SUFFIX,snowballsecurities.com
+DOMAIN-SUFFIX,snbsecurities.com
+DOMAIN-SUFFIX,snowballfinance.com
+
+# 卓锐证券
+DOMAIN-SUFFIX,zr.hk
+DOMAIN-SUFFIX,zr66.com
+
+# 嘉信理财（Charles Schwab）及 thinkorswim，当前由 proxy-hk-finace.list 分流
+# DOMAIN-SUFFIX,schwab.com
+# DOMAIN-SUFFIX,schwab.com.cn
+# DOMAIN-SUFFIX,schwab.com.hk
+# DOMAIN-SUFFIX,schwab.co.uk
+# DOMAIN-SUFFIX,schwabinternational.com
+# DOMAIN-SUFFIX,schwabapi.com
+# DOMAIN-SUFFIX,schwabcdn.com
+# DOMAIN-SUFFIX,schwabbank.com
+# DOMAIN-SUFFIX,schwabinstitutional.com
+# DOMAIN-SUFFIX,schwabmoneywise.com
+# DOMAIN-SUFFIX,schwabassetmanagement.com
+# DOMAIN-SUFFIX,schwabfunds.com
+# DOMAIN-SUFFIX,schwabrt.com
+# DOMAIN-SUFFIX,aboutschwab.com
+# DOMAIN-SUFFIX,thinkorswim.com
+# DOMAIN-SUFFIX,tdameritrade.com
 
 # 致富证券
 # 致富证券 - Chief App 后端
@@ -99,16 +254,3 @@ DOMAIN-SUFFIX,chief-website.oss-cn-hongkong.aliyuncs.com
 DOMAIN-SUFFIX,volces.com
 DOMAIN-SUFFIX,volccdn.com
 DOMAIN-SUFFIX,engagelab.com
-
-
-# ========================
-# 🔐 金融认证 / 登录（谨慎直连）
-# ========================
-# ⚠️ 只保留关键登录系统（避免 CDN）
-DOMAIN-SUFFIX,okta.com
-
-# ========================
-# 💳 支付网络（仅必要域）
-# ========================
-DOMAIN-SUFFIX,visa.com
-DOMAIN-SUFFIX,mastercard.com

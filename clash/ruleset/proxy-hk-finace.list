@@ -1,5 +1,5 @@
 # NAME: HKBroker
-# DESC: HK/US broker services for Futu, Moomoo, Longbridge, and Tiger Brokers
+# 富途证券 / Moomoo、长桥证券、老虎证券、TradingView、嘉信理财 / thinkorswim
 # https://raw.githubusercontent.com/Arthur-vx/broker-rules/main/rule/Shadowrocket/Broker/Broker.list
 
 # Futu - core domains
@@ -24,16 +24,27 @@ DOMAIN-SUFFIX,futu9.com
 
 # Futu - regional, business, trading, and static assets
 
+DOMAIN-SUFFIX,futuapi.com
 DOMAIN-SUFFIX,futuau.com
+DOMAIN-SUFFIX,ftesop.com
 DOMAIN-SUFFIX,futuesop.com
 DOMAIN-SUFFIX,futufin.com
 DOMAIN-SUFFIX,futuhk.com
 DOMAIN-SUFFIX,futu.hk
+DOMAIN-SUFFIX,futuhk1.com
 DOMAIN-SUFFIX,futuhk2.com
+DOMAIN-SUFFIX,futuhongkong.com
 DOMAIN-SUFFIX,futuhkapp.com
 DOMAIN-SUFFIX,futuhn.com
 DOMAIN-SUFFIX,futuholdings.com
 DOMAIN-SUFFIX,futuinc.com
+DOMAIN-SUFFIX,futuin.com
+DOMAIN-SUFFIX,futuoa.com
+DOMAIN-SUFFIX,futubos.com
+DOMAIN-SUFFIX,futusg.com
+DOMAIN-SUFFIX,futuie.com
+DOMAIN-SUFFIX,futuhainan.com
+DOMAIN-SUFFIX,qtlcdn.com
 DOMAIN-SUFFIX,futuniuniu.com
 DOMAIN-SUFFIX,futubull.cn
 DOMAIN-SUFFIX,futuchain.com
@@ -46,7 +57,9 @@ DOMAIN-SUFFIX,cdn.futustatic.com
 
 DOMAIN-SUFFIX,moomoo.com
 DOMAIN-SUFFIX,moomoo.com.hk
-DOMAIN-SUFFIX,api.moomoobull.com
+DOMAIN-SUFFIX,moomooapp.com
+DOMAIN-SUFFIX,moomoocn.com
+DOMAIN-SUFFIX,moomoobull.com
 DOMAIN-SUFFIX,moomooequity.com
 DOMAIN-SUFFIX,moomootrustee.com
 
@@ -57,10 +70,13 @@ DOMAIN-SUFFIX,sgqt0j.launches.appsflyersdk.com
 
 # Futu / Moomoo - Tencent IM long connection
 DOMAIN-SUFFIX,shortconn.im.qcloud.com
+DOMAIN,shortconnv6.im.qcloud.com
+DOMAIN,loginv6.im.qcloud.com
 
 # Futu / Moomoo - exact host endpoints
 DOMAIN,cdn.futustatic.com
 DOMAIN,cg.play-analytics.com
+DOMAIN,collect.us.moomoocrypto.com
 DOMAIN,qtcard.futunn.com
 DOMAIN,qtcardfthk.futufin.com
 DOMAIN,openapi.futunn.com
@@ -150,6 +166,7 @@ DOMAIN-SUFFIX,api-gl.lbkrs.com
 
 # Longbridge - official domains and app services
 
+DOMAIN-SUFFIX,longbridge.app
 DOMAIN-SUFFIX,longbridge.cloud
 DOMAIN-SUFFIX,lbctrl.com
 DOMAIN-SUFFIX,lbkrs.com
@@ -178,6 +195,12 @@ DOMAIN,openapi-trade.longbridge.cn
 DOMAIN-SUFFIX,itiger.com
 DOMAIN-SUFFIX,itigerup.com
 DOMAIN-SUFFIX,tigerbrokers.com
+DOMAIN-SUFFIX,tigerbrokers.com.hk
+DOMAIN-SUFFIX,skytigris.cn
+DOMAIN-SUFFIX,skytigris.com
+DOMAIN-SUFFIX,iotaskyt.com
+DOMAIN-SUFFIX,itigergrowtha.com
+DOMAIN-SUFFIX,tigrdw.com
 DOMAIN-SUFFIX,tigerbrokers.net
 DOMAIN-SUFFIX,tigerbrokers.nz
 DOMAIN-SUFFIX,tigerfintech.com
@@ -191,3 +214,29 @@ DOMAIN-SUFFIX,tigerbbs.com
 DOMAIN-SUFFIX,xiaohu8.com
 DOMAIN-SUFFIX,zhijianfengyi.cn
 DOMAIN-SUFFIX,zhijianfengyi.com
+
+# TradingView
+DOMAIN-SUFFIX,tradingview.com
+DOMAIN-SUFFIX,tradingview-widget.com
+DOMAIN-SUFFIX,tradingviewstore.com
+DOMAIN,tradingview-user-uploads.b-cdn.net
+
+# 嘉信理财（Charles Schwab）及 thinkorswim
+# https://raw.githubusercontent.com/forecho/broker-rules/main/rule/Clash/Broker.yaml
+DOMAIN-SUFFIX,schwab.com
+DOMAIN-SUFFIX,schwab.com.cn
+DOMAIN-SUFFIX,schwab.com.hk
+DOMAIN-SUFFIX,schwab.co.uk
+DOMAIN-SUFFIX,schwabinternational.com
+DOMAIN-SUFFIX,schwabapi.com
+DOMAIN-SUFFIX,schwabcdn.com
+DOMAIN-SUFFIX,schwabbank.com
+DOMAIN-SUFFIX,schwabinstitutional.com
+DOMAIN-SUFFIX,schwabmoneywise.com
+DOMAIN-SUFFIX,schwabassetmanagement.com
+DOMAIN-SUFFIX,schwabfunds.com
+DOMAIN-SUFFIX,schwabrt.com
+DOMAIN-SUFFIX,aboutschwab.com
+DOMAIN-SUFFIX,thinkorswim.com
+DOMAIN-SUFFIX,tdameritrade.com
+IP-CIDR,162.93.0.0/16,no-resolve
