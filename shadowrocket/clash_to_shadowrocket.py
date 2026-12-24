@@ -11,33 +11,21 @@ from typing import Any
 import yaml
 
 
-RULESET_MAP = {
-    "reject": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Advertising/Advertising.list",
-    "icloud": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/iCloud/iCloud.list",
-    "apple": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Apple/Apple.list",
-    "google": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list",
-    "proxy": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global.list",
-    "direct": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China.list",
-    "private": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list",
-    "gfw": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global.list",
-    "tld-not-cn": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global.list",
-    "telegramcidr": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list",
-    "cncidr": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China.list",
-    "lancidr": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list",
-}
-
+RAW = "https://raw.githubusercontent.com"
+# Same categories as the Clash geosite database, without unsupported DOMAIN-REGEX.
 GEOSITE_MAP = {
-    "private": RULESET_MAP["private"],
-    "category-ads-all": RULESET_MAP["reject"],
-    "google": RULESET_MAP["google"],
-    "telegram": RULESET_MAP["telegramcidr"],
-    "twitter": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Twitter/Twitter.list",
-    "facebook": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Facebook/Facebook.list",
-    "github": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitHub/GitHub.list",
-    "cn": RULESET_MAP["direct"],
-    "geolocation-cn": RULESET_MAP["direct"],
-    "geolocation-!cn": RULESET_MAP["proxy"],
+    name: f"{RAW}/hoobnn/fly-rule/release/metacubex/geosite/surge/{name}.conf"
+    for name in (
+        "private", "category-ads-all", "google", "telegram", "twitter",
+        "facebook", "github", "cn", "geolocation-cn", "geolocation-!cn",
+    )
 }
+# Shadowrocket uses IP-CIDR for both address families.
+IP_RULESETS = {"telegramcidr": "telegram", "cncidr": "cn", "lancidr": "private"}
+LOYAL_SOURCES = (
+    "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/",
+    f"{RAW}/Loyalsoldier/clash-rules/release/",
+)
 
 
 def repair_mojibake(value: Any) -> Any:
@@ -94,44 +82,56 @@ def convert_rule(
 
     if kind == "GEOSITE" and len(parts) >= 3:
         url = GEOSITE_MAP.get(parts[1].lower())
-        return f"RULE-SET,{url},{parts[2]}" if url else None
+        if not url:
+            raise ValueError(f"Unsupported GEOSITE: {parts[1]}")
+        return f"RULE-SET,{url},{','.join(parts[2:])}"
 
     if kind == "RULE-SET" and len(parts) >= 3:
-        provider_name = parts[1]
-        if provider_name == "applications":
-            # Desktop PROCESS rules have no useful equivalent on iOS.
-            return None
-        url = RULESET_MAP.get(provider_name)
-        if not url:
-            provider = providers.get(provider_name, {})
-            url = provider.get("url")
-        return f"RULE-SET,{url},{','.join(parts[2:])}" if url else None
+        provider = providers[parts[1]]
+        url = provider["url"]
+        if url.startswith(LOYAL_SOURCES):
+            name = Path(url).stem
+            if name == "applications":
+                # Desktop process names have no iOS equivalent.
+                return None
+            if name in IP_RULESETS:
+                url = f"{RAW}/MetaCubeX/meta-rules-dat/meta/geo/geoip/classical/{IP_RULESETS[name]}.list"
+            elif name in {"reject", "icloud", "apple", "google", "proxy", "direct", "private", "gfw", "tld-not-cn"}:
+                url = f"{RAW}/Loyalsoldier/surge-rules/release/ruleset/{name}.txt"
+            else:
+                raise ValueError(f"Unsupported Loyalsoldier list: {name}")
+        elif provider.get("behavior") != "classical" or provider.get("format") != "text":
+            raise ValueError(f"Expected a classical text rule set: {parts[1]}")
+        return f"RULE-SET,{url},{','.join(parts[2:])}"
+
+    if kind == "IP-CIDR6":
+        kind = "IP-CIDR"
+        parts[0] = kind
 
     supported = {
         "DOMAIN",
         "DOMAIN-SUFFIX",
         "DOMAIN-KEYWORD",
         "IP-CIDR",
-        "IP-CIDR6",
         "GEOIP",
         "DST-PORT",
         "USER-AGENT",
         "URL-REGEX",
         "PROCESS-NAME",
     }
-    return ",".join(parts) if kind in supported else None
+    if kind not in supported:
+        raise ValueError(f"Unsupported rule: {raw_rule}")
+    return ",".join(parts)
 
 
 def render(config: dict[str, Any], source_name: str) -> str:
     groups, _ = build_groups(config)
     providers = config.get("rule-providers", {})
-    converted_rules = [
+    rules = [
         converted
         for rule in config.get("rules", [])
         if (converted := convert_rule(str(rule), providers)) is not None
     ]
-    # Several Clash providers collapse to the same Shadowrocket list.
-    rules = list(dict.fromkeys(converted_rules))
 
     ipv6 = "true" if config.get("ipv6", False) else "false"
     prefer_ipv6 = "true" if config.get("prefer-ipv6", False) else "false"

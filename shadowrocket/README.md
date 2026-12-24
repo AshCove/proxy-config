@@ -15,7 +15,7 @@ python -m pip install PyYAML
 
 ## 生成配置
 
-在项目根目录 `F:\tools\vps\proxy-config` 中执行：
+在项目根目录运行以下命令，WSL 中可将 `python` 换为 `python3`。
 
 ```powershell
 python shadowrocket/clash_to_shadowrocket.py local-vps.yaml shadowrocket/local-vps.conf
@@ -47,7 +47,7 @@ shadowrocket/local-vps.conf
 
 ## Shadowrocket 使用方法
 
-1. 将 `local-vps.conf` 发送到 iPhone，或使用下面的 Raw URL 导入 Shadowrocket：
+1. 将 `local-vps.conf` 发送到 iPhone，或在推送到 `main` 后用下面的 Raw URL 导入 Shadowrocket。
 
    ```text
    https://raw.githubusercontent.com/AshCove/proxy-config/main/shadowrocket/local-vps.conf
@@ -70,10 +70,12 @@ shadowrocket/local-vps.conf
 - 转换代理策略组。
 - 保留域名、IP、端口、GEOIP 和最终兜底规则。
 - 将 `MATCH` 转换为 Shadowrocket 的 `FINAL`。
-- 将常见 `GEOSITE` 和 Clash YAML 规则集替换为 Shadowrocket 可读取的远程 `.list`。
+- 按原顺序将 `GEOSITE` 映射到 [fly-rule 的 MetaCubeX 分类](https://github.com/hoobnn/fly-rule)，跳过不兼容的 `DOMAIN-REGEX` 条目。
+- 将 Loyalsoldier 的域名集映射到[同名 RULE-SET 文本](https://github.com/Loyalsoldier/surge-rules)。例如，`GEOSITE,google` 和 `RULE-SET,google` 使用不同的来源和策略。
+- IPv4 和 IPv6 都使用 `IP-CIDR`。Telegram、中国和局域网地址使用 [MetaCubeX 的 IP 文本列表](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geoip/classical)，和 Clash 的 Loyalsoldier 列表可能存在差异，保留原有的 `GEOIP,CN` 兜底。
 - 保留自定义金融、券商、AI 和屏蔽更新规则集。
 
-Clash 桌面端的 `applications` 进程规则无法在 iOS 上等价使用，因此转换时会忽略该规则集。
+iOS 跳过桌面进程规则集 `applications`。DNS 沿用 Shadowrocket 模板，未移植 Clash 的 Fake-IP 和按 GEOSITE 分流的 DNS 策略。
 
 ## 修改配置后重新生成
 
